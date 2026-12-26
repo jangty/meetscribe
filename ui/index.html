@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeetScribe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">MeetScribe</span>
+    </div>
+    <button id="btn-record" class="btn primary block"><span class="dot"></span><span class="label">새 녹음</span></button>
+    <button id="btn-import" class="btn block">파일 가져오기</button>
+    <div class="search">
+      <input id="search" type="search" placeholder="회의 검색 (제목·내용)" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="seg" role="tablist" id="list-tabs">
+      <button role="tab" data-list="minutes" class="on">회의록</button>
+      <button role="tab" data-list="audio">녹음 파일</button>
+    </div>
+    <div id="list" class="list"></div>
+    <div class="sidebar-foot">
+      <button id="btn-settings" class="btn ghost">설정</button>
+      <button id="btn-folder" class="btn ghost" title="데이터 폴더 열기">폴더</button>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="modal-root"></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="vendor/marked.umd.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="dev-mock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

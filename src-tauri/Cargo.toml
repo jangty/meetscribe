@@ -1,0 +1,20 @@
+[package]
+name = "meetscribe"
+version = "0.1.0"
+description = "회의 녹음 · AI 회의록"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+meetscribe-core = { path = "../crates/core" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+
+[features]
+# 배포 빌드에서 필요 (tauri CLI 는 자동으로 켠다). 직접 빌드: cargo build --release --features custom-protocol
+custom-protocol = ["tauri/custom-protocol"]
