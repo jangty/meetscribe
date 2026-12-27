@@ -23,6 +23,8 @@ Rust(Tauri 2) 기반이며 실행 파일 하나(약 7MB)로 동작합니다. 음
 
 ## 설치 / 실행
 
+실행 파일은 [`release/`](release/) 폴더에 있습니다(Linux 에서 cross-compile 한 빌드, 체크섬은 `SHA256SUMS.txt`).
+
 - **설치**: `MeetScribe_0.1.0_x64-setup.exe` (사용자 단위 설치, 관리자 권한 불필요). WebView2 Runtime 이 없으면 설치 중 내려받습니다(Windows 11 기본 포함).
 - **portable**: zip 을 풀고 `meetscribe.exe` 실행. 같은 폴더의 `WebView2Loader.dll` 이 필요합니다(mingw 빌드 한정. MSVC 로 빌드하면 exe 하나로 동작).
 - 코드 서명이 없어 처음 실행 시 SmartScreen 경고가 뜰 수 있습니다.
