@@ -3,6 +3,8 @@
 Windows에서 회의를 녹음하고, **사내(온프렘) OpenAI 호환 모델**로 받아쓰기와 회의록 작성을 처리하는 데스크톱 앱입니다.
 Rust(Tauri 2) 기반이며 실행 파일 하나(약 7MB)로 동작합니다. 음성·회의록 데이터는 지정한 STT/LLM 서버 외에는 어디로도 전송되지 않습니다.
 
+> **사용 방법 · 모델 서버 연동 · 추천 모델 · 3시간급 파일 처리 · 문제 해결 → [docs/GUIDE.md](docs/GUIDE.md)**
+
 ## 주요 기능
 
 | 구분 | 내용 |
@@ -100,6 +102,11 @@ src-tauri     Tauri 2 셸: IPC 명령, 이벤트 전달, 재생용 로컬 HTTP �
 ui            HTML/CSS/JS (번들러 없음). marked + DOMPurify 만 vendoring
 tools         mock 서버, 아이콘 생성 스크립트
 ```
+
+## 검증 범위
+
+- 확인함: 단위 테스트 20건, mock 서버 E2E(11분·**3시간 3분** 파일, 중단 후 재개, `json` fallback), Linux 에서 실제 앱 구동(녹음·실시간·재생), Windows 용 cross-compile 및 NSIS 설치 파일 생성.
+- 확인하지 못함: 실제 Windows 에서의 실행(WASAPI loopback, WebView2), 실제 STT/LLM 모델의 인식·요약 품질, GitHub Actions workflow.
 
 ## 제한 사항
 
